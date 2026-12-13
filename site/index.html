@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CORE Dispatch | Breaking News Desk</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#feed">Skip to the news feed</a>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="dot"></span><div><b>CORE Dispatch</b><small>Live news desk</small></div></div>
+
+    <nav aria-label="Queues">
+      <h3>Queues</h3>
+      <button class="q active" data-q="all">All stories <span id="c-all"></span></button>
+      <button class="q" data-q="new">New since last visit <span id="c-new"></span></button>
+      <button class="q" data-q="critical">Critical <span id="c-crit"></span></button>
+      <button class="q" data-q="saved">Saved <span id="c-saved"></span></button>
+    </nav>
+
+    <nav aria-label="Topics">
+      <h3>Topics</h3>
+      <div id="topics"></div>
+    </nav>
+
+    <div class="feedbox">
+      <h3>Feed</h3>
+      <p id="updated">Loading…</p>
+      <button id="srcbtn" class="ghost">Source status</button>
+    </div>
+  </aside>
+
+  <main id="feed">
+    <header class="top">
+      <div>
+        <h1>Breaking news</h1>
+        <p class="muted">Pick a story, check it, then create a package for YouTube, Instagram, Facebook and X.</p>
+      </div>
+      <div class="stats">
+        <div><b id="s-total">–</b><span>Stories</span></div>
+        <div><b id="s-new">–</b><span>New</span></div>
+        <div class="red"><b id="s-crit">–</b><span>Critical</span></div>
+      </div>
+    </header>
+
+    <section class="filters" aria-label="Search and filter stories">
+      <input id="search" type="search" placeholder="Search headlines…" aria-label="Search headlines">
+      <select id="f-topic" aria-label="Topic"><option value="">All topics</option></select>
+      <select id="f-source" aria-label="Source"><option value="">All sources</option></select>
+      <select id="f-kind" aria-label="Source type">
+        <option value="">Websites + Telegram</option><option value="website">Websites only</option><option value="telegram">Telegram only</option>
+      </select>
+      <select id="f-time" aria-label="Time window">
+        <option value="">Any time</option><option value="60">Past hour</option><option value="360">Past 6 hours</option><option value="1440">Past 24 hours</option>
+      </select>
+      <select id="f-urg" aria-label="Urgency">
+        <option value="">All urgency</option><option>Critical</option><option>High</option><option>Routine</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="newest">Newest first</option><option value="urgent">Most urgent</option><option value="coverage">Most covered</option>
+      </select>
+      <button id="clear" class="ghost">Clear</button>
+    </section>
+
+    <div class="cols">
+      <section class="list" aria-label="Stories">
+        <div class="listhead"><h2 id="listtitle">All stories</h2><span id="listcount" class="muted"></span></div>
+        <ol id="stories"></ol>
+        <button id="more" class="ghost wide" hidden>Show more</button>
+      </section>
+
+      <aside class="detail" id="detail" aria-label="Story details">
+        <div class="empty">Select a story to see details and create a package.</div>
+      </aside>
+    </div>
+    <footer class="muted">All times in IST · Headlines and short snippets link to the original publishers.</footer>
+  </main>
+</div>
+
+<dialog id="srcdlg">
+  <div class="dlghead"><h2>Source status</h2><button class="ghost" onclick="this.closest('dialog').close()">Close</button></div>
+  <div id="srclist"></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
